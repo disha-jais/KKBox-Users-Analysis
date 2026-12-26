@@ -1,107 +1,107 @@
-# 🎧 Cracking the Code: Why KKBox Users Churn
+<div align="center">
 
-Understanding why users leave a platform is essential for improving retention in any subscription-based service — and KKBox is no exception. This project uses real-world churn data to uncover **patterns**, **drivers**, and **insights** behind user attrition.
+# Why Do KKBox Users Churn?
 
----
+### Churn analysis of 970,960 music-streaming subscribers
 
-## 🎯 Project Goals
+Which users leave a subscription service, and what sets them apart: age, sign-up method, city and gender.
 
-- Identify the **key factors** driving user churn  
-- Analyze **demographics**, **registration methods**, and **regional behavior**  
-- Provide **actionable business insights** to improve retention
+![Python](https://img.shields.io/badge/Python-pandas%20%7C%20seaborn-3776AB?style=flat-square)
+![Jupyter](https://img.shields.io/badge/Jupyter-notebook-F37626?style=flat-square)
+![Users](https://img.shields.io/badge/users-970%2C960-informational?style=flat-square)
 
----
+<br>
 
-## 📁 Data Overview
+<img src="demo.gif" width="720" alt="Churn charts: overall churn, churn by age group, and churn by sign-up method">
 
-This project uses two datasets:
-
-- `train_v2.csv`: User churn labels with behavioral features  
-- `members_v3.csv`: Demographic details (age, gender, city, registration method)
-
-### 🔑 Key Variables
-
-| Column           | Description                                   |
-|------------------|-----------------------------------------------|
-| `msno`           | Unique user ID                                |
-| `is_churn`       | Target label (1 = churned, 0 = retained)       |
-| `gender`         | Male/Female                                   |
-| `bd`             | Birth date (used to calculate age)            |
-| `city`           | City code (later mapped to real names)        |
-| `registered_via` | Registration channel/platform ID              |
+</div>
 
 ---
 
-## 🧠 Key Insights
+## Key findings
 
-### 👥 **Age Matters**
+About **9% of users churned** (8.99%). Who leaves most:
 
-- **18–29** age group has the **highest churn** (~14.8%)  
-- Users under 18 and over 50 have **lower churn** (~6.8–9.9%)
+| Factor | What the data shows |
+|---|---|
+| **Age** | Younger users leave the most. Under 18: over 25% churn. Ages 18 to 25: about 17%. Every older group: about 9% to 11% |
+| **Sign-up method** | Method 4 loses 23.1% and method 3 loses 17.2%, against 12.7% for method 9 and just 4.5% for method 7. The difference is statistically significant (chi-square test, p < 0.0001) |
+| **City** | City codes 21, 12 and 8 churn the most (14.7%, 13.9% and 13.5%). City 1, the biggest group with 442,598 users, churns the least (6.4%) |
+| **Gender** | No difference among users who list a gender: 13.0% of women and 12.9% of men |
 
-### 🌍 **Regional Retention Gaps**
+**What to do about it:** focus retention on users under 25, look at the sign-up flows for methods 3 and 4, and find out why a few cities lose more users.
 
-- Cities like **Taoyuan**, **New Taipei**, and **Tainan** show **above-average churn**
-- **Taipei** stands out with the **lowest churn (~6.4%)**
+## What to keep in mind
 
-### 🖥️ **Registration Method**
+- **Many users have no profile.** 109,993 users have no demographic record, and about 60% of all users list no gender. Users with a missing gender or age churn much less (about 6%), so the findings above describe users who share those details.
+- **Age uses a filter.** Ages below 10 or above 100 (mostly an age of 0) are treated as invalid and left out of the age chart.
+- **City names are not in the data.** Cities appear only as numeric codes.
+- **These are associations, not causes.** The data cannot tell us why a group leaves.
 
-- Method **4** has the **highest churn** (23.1%)  
-- Methods **9** and **7** show **strong retention** (4.5–12.7%)
+## The data
 
-### 🚻 **Gender Parity**
+| File | What it holds |
+|---|---|
+| `train_v2.csv` | One row per user with a churn label (1 = left, 0 = stayed) |
+| `members_v3.csv` | Age, gender, city and sign-up method |
 
-- Churn rates for male and female users are **nearly identical**
-- Gender is **not a significant predictor** in this case
+Files with these names come from the KKBox churn prediction challenge. The full files are large, so this repo contains only 300-row samples in `data/` to show the columns.
 
----
+## Tech stack
 
-## 🔍 Business Questions Answered
+| Part | Tools |
+|---|---|
+| Language | Python |
+| Analysis | pandas, NumPy, SciPy (chi-square test), scikit-learn (imputation) |
+| Charts | seaborn, Matplotlib |
+| Environment | Jupyter Notebook |
 
-1. **Are men or women more likely to churn?** → **No significant difference**
-2. **Do some cities have unusually high churn?** → **Yes (e.g., Taoyuan, Tainan)**
-3. **Does the way users register influence churn?** → **Yes, dramatically**
-4. **Does user age affect churn?** → **Yes, younger users are more likely to churn**
+## Run it
 
----
+```bash
+git clone https://github.com/disha-jais/KKBox-Users-Analysis.git
+cd KKBox-Users-Analysis
+pip install -r requirements.txt
+```
 
-## 💡 Final Recommendations
+Put the two full files, `train_v2.csv` and `members_v3.csv`, in the `data/` folder, then open the notebook:
 
-| Recommendation                                      | Action Item                                        |
-|-----------------------------------------------------|----------------------------------------------------|
-| 🎯 **Target 18–29 Users**                           | Youth-focused campaigns & retention initiatives    |
-| 🛠️ **Improve Onboarding for Method 3 & 4**          | Review user flows, address drop-off points        |
-| 🗺️ **Focus on High-Churn Cities**                   | Tailored outreach in Taoyuan, New Taipei, Tainan  |
-| 🧪 **Create Samples for Testing**                   | Sample datasets saved for reproducible testing    |
+```bash
+jupyter notebook kkbox_churn_analysis.ipynb
+```
 
----
+The notebook needs the full files. The 300-row samples only preview the columns.
 
-## 🔄 Reproducibility
+## How the analysis was done
 
-To speed up development and sharing:
+1. **Load and merge** churn labels with member details on the user ID.
+2. **Handle missing values** (median for numbers, most common value for text) and filter invalid ages.
+3. **Compare churn rates** by gender, city, sign-up method and age group.
+4. **Test** whether the sign-up method difference is real (chi-square test).
+5. **Recommend** where to focus retention work.
 
-# Save 300-row samples
-train_sample = train_df.sample(n=300, random_state=1)
-members_sample = members_df.sample(n=300, random_state=1)
+## Roadmap
 
-train_sample.to_csv("data/train_v2_sample.csv", index=False)
-members_sample.to_csv("data/members_v3_sample.csv", index=False)
+**Done**
+- [x] Merge, clean and explore the data
+- [x] Churn rates by age, sign-up method, city and gender
+- [x] Significance test for sign-up method
 
-## 📚 Skills Applied
-- 🧹 **Data Cleaning & Merging**
-- 📊 **Exploratory Data Analysis (EDA)**
-- 🔍 **Insight-Driven Storytelling**
-- 🐍 **Python**: pandas, matplotlib, seaborn
+**Ideas for next**
+- [ ] Build a churn prediction model
+- [ ] Treat users with no profile as their own group, instead of filling gaps
+- [ ] Add a verified mapping from city codes to city names
+- [ ] Turn the findings into a short slide summary
 
----
+## Project layout
 
-## ✅ Project Outcome
-From raw CSVs to actionable insights, this analysis tells a clear story around **why users churn**, with strong visuals and solid recommendations to improve **user retention** at KKBox.
+| Path | What is inside |
+|---|---|
+| `kkbox_churn_analysis.ipynb` | The analysis: code, charts and written findings |
+| `data/` | 300-row samples of the two files |
+| `churn_by_age_group.png`, `churn_by_registration.png`, `churn_distribution.png` | Saved charts |
+| `requirements.txt` | Python packages |
 
----
+## Author
 
-## 💬 Get in Touch
-
-Analysed and built by [DJ]  
-Got feedback or ideas you'd like analysed? [Open an issue](https://github.com/disha-jais/KKBox-Users-Analysis/issues) or reach out on [GitHub](https://github.com/disha-jais) — let's improve it together!
-
+Disha Jaiswal, data analyst. [LinkedIn](https://www.linkedin.com/in/disha-jais/) · [GitHub](https://github.com/disha-jais)
