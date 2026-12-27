@@ -45,7 +45,7 @@ About **9% of users churned** (8.99%). Who leaves most:
 | `train_v2.csv` | One row per user with a churn label (1 = left, 0 = stayed) |
 | `members_v3.csv` | Age, gender, city and sign-up method |
 
-The data comes from Kaggle's [*WSDM – KKBox's Churn Prediction Challenge*](https://www.kaggle.com/c/kkbox-churn-prediction-challenge). The full files are large, so this repo contains only 300-row samples in `data/` to show the columns. To run the full analysis, download the files from Kaggle.
+The data comes from Kaggle's [*WSDM – KKBox's Churn Prediction Challenge*](https://www.kaggle.com/c/kkbox-churn-prediction-challenge). The competition rules do not allow sharing the data, so this repo does not include it. Download the files from Kaggle (you need a free account and must accept the rules).
 
 ## Tech stack
 
@@ -64,13 +64,12 @@ cd KKBox-Users-Analysis
 pip install -r requirements.txt
 ```
 
-Put the two full files, `train_v2.csv` and `members_v3.csv`, in the `data/` folder, then open the notebook:
+Download `train_v2.csv` and `members_v3.csv` from Kaggle, put them in the `data/` folder, then open the notebook:
 
 ```bash
 jupyter notebook kkbox_churn_analysis.ipynb
 ```
 
-The notebook needs the full files. The 300-row samples only preview the columns.
 
 ## How the analysis was done
 
@@ -98,7 +97,7 @@ The notebook needs the full files. The 300-row samples only preview the columns.
 | Path | What is inside |
 |---|---|
 | `kkbox_churn_analysis.ipynb` | The analysis: code, charts and written findings |
-| `data/` | 300-row samples of the two files |
+| `data/` | Empty folder. Put the two Kaggle files here |
 | `churn_by_age_group.png`, `churn_by_registration.png`, `churn_distribution.png` | Saved charts |
 | `requirements.txt` | Python packages |
 
