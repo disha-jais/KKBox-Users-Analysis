@@ -45,7 +45,7 @@ About **9% of users churned** (8.99%). Who leaves most:
 | `train_v2.csv` | One row per user with a churn label (1 = left, 0 = stayed) |
 | `members_v3.csv` | Age, gender, city and sign-up method |
 
-Files with these names come from the KKBox churn prediction challenge. The full files are large, so this repo contains only 300-row samples in `data/` to show the columns.
+The data comes from Kaggle's [*WSDM – KKBox's Churn Prediction Challenge*](https://www.kaggle.com/c/kkbox-churn-prediction-challenge). The full files are large, so this repo contains only 300-row samples in `data/` to show the columns. To run the full analysis, download the files from Kaggle.
 
 ## Tech stack
 
